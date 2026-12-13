@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Khotwa</title>
+<meta name="claude:search" content="Khotwa is a personal habit tracker for daily prayers, Adhkar, Quran reading, podcasts and study. Tick today’s habits, follow a three-month grid with streaks, and see patterns showing which habits you protect or drop. Dark navy with muted purple and light blue accents, minimal and elegant, with a light mode toggle. Similar to a streak or habit app.">
+<style>
+:root{--bg:#0a0f21;--card:#111a35;--card2:#18234a;--text:#e7eaf3;--mute:#8f98b6;--acc:#8fb8e8;--pur:#8573c4;--sil:#c5cbd8;--line:#232f5a;--red:#e0697a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#eff2f9;--card:#fff;--card2:#e6eaf5;--text:#18203a;--mute:#656e8e;--acc:#3b74b4;--pur:#6a56ae;--sil:#8991a6;--line:#d3d8e8;--red:#cc4256;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif}
+.wrap{max-width:640px;margin:auto;padding:18px 14px 40px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+h1{margin:0;font:600 32px/1.1 Georgia,"Times New Roman",serif;letter-spacing:.5px;background:linear-gradient(90deg,var(--sil),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+header small{color:var(--mute);display:block;margin-top:2px}
+.tg{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--sil);font-size:18px;cursor:pointer}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
+.tabs button{flex:1;border:0;background:none;color:var(--mute);padding:11px;border-radius:10px;font:600 15px inherit;font-family:inherit;cursor:pointer}
+.tabs button.on{background:linear-gradient(135deg,var(--pur),var(--acc));color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 4px;font-size:18px;font-weight:600}
+.sub{color:var(--mute);font-size:14px;margin:0 0 12px}
+.r2{display:flex;justify-content:space-between;align-items:baseline;color:var(--sil)}
+.bar{height:10px;background:var(--card2);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--pur),var(--acc));transition:width .5s}
+.msg{margin:10px 0 0;color:var(--sil);font-size:15px}
+.hb{display:flex;gap:14px;align-items:center;width:100%;min-height:68px;padding:12px 14px;margin-bottom:10px;text-align:left;color:var(--text);font:inherit;background:var(--card2);border:1px solid var(--line);border-radius:16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hb .ck{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--sil);display:grid;place-items:center;color:transparent;font-size:20px;transition:.2s}
+.hb.on{border-color:var(--acc)}
+.hb.on .ck{background:linear-gradient(135deg,var(--pur),var(--acc));border-color:transparent;color:#fff}
+.hb b{display:block;font-weight:600}
+.hb small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}
+.hb .st{margin-left:auto;flex:none;font-size:13px;color:var(--sil);white-space:nowrap}
+.pop{animation:pop .35s}
+@keyframes pop{40%{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.bar i{transition:none}}
+.gw{overflow-x:auto;margin:0 -6px;padding-bottom:6px}
+.gi{display:inline-block;min-width:100%}
+.r{display:flex;align-items:center;margin-bottom:5px}
+.lab{position:sticky;left:0;z-index:2;flex:none;width:92px;padding:0 6px 0 6px;background:var(--card);font-size:12.5px;line-height:1.2}
+.lab b{display:block;font-weight:600}.lab em{font-style:normal;color:var(--mute);font-size:11px}
+.c{flex:none;width:30px;height:30px;margin-right:3px;border-radius:8px;border:1px solid var(--line);background:none;padding:0;color:var(--mute);font-size:11px;display:grid;place-items:center;cursor:pointer}
+.c.on{background:linear-gradient(135deg,var(--pur),var(--acc));border-color:transparent;color:#fff}
+.c.na{border-style:dashed;opacity:.3;cursor:default}
+.c.f{opacity:.45;cursor:default}
+.c.t{border:2px solid var(--acc)}
+.c.h{border:0;height:34px;line-height:1.1;cursor:default;color:var(--sil)}
+.c.h small{display:block;font-size:9px;color:var(--mute)}
+.c.h.t{color:var(--acc)}
+.hr{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:14px}
+.hr span{flex:0 0 112px}.hr .bar{flex:1}.hr b{flex:0 0 40px;text-align:right;font-weight:600}
+.hr.rd .bar i{background:var(--red)}
+.dw{display:flex;gap:4px}
+.col{flex:1;min-width:0;text-align:center}
+.bt{height:100px;display:flex;align-items:flex-end;background:var(--card2);border-radius:8px;overflow:hidden}
+.bt i{display:block;width:100%;background:linear-gradient(0deg,var(--pur),var(--acc));border-radius:8px 8px 0 0}
+.bt i.rd{background:var(--red)}
+.col b{display:block;font-size:12px;margin-top:4px}.col u{display:block;text-decoration:none;color:var(--sil);font-size:12px}
+.col small{display:block;color:var(--red);font-size:9.5px;line-height:1.2;min-height:24px;word-break:break-word}
+.two{display:flex;height:16px;border-radius:9px;overflow:hidden;background:var(--card2);margin:8px 0}
+.two i{display:block}
+.sg{padding:12px 14px;border-left:3px solid var(--pur);background:var(--card2);border-radius:0 12px 12px 0;margin:10px 0;font-size:15px}
+.note{border:1px dashed var(--pur);border-radius:14px;padding:12px 14px;color:var(--sil);margin-bottom:14px;font-size:15px}
+.dim{opacity:.55;pointer-events:none}
+</style></head><body><div class="wrap">
+<header><div><h1>Khotwa</h1><small>One step closer, with consistency</small></div><button class="tg" id="tg" aria-label="Switch light or dark mode">☾</button></header>
+<div class="tabs"><button id="t1" class="on">My habits</button><button id="t2">My patterns</button></div>
+<div id="p1"></div><div id="p2" hidden></div>
+</div>
+<script>
+const H=[
+{id:'prayers',n:'Five prayers on time',s:'Prayers',att:'Keeping it going, every prayer on time',rep:''},
+{id:'adhkar',n:'Morning and evening Adhkar',s:'Adhkar',att:'Morning after Fajr, evening at Maghrib',rep:'Phone use at those moments'},
+{id:'quran',n:'Quran, 5 pages with reflection',s:'Quran',att:'Commute to uni, or before sleep as backup',rep:'Phone browsing'},
+{id:'pod',n:'Podcasts or audiobooks, 1 hour',s:'Podcasts',att:'Commutes and free time',rep:'Phone use and idle time'},
+{id:'study',n:'Weekday study, 45 min',s:'Study',days:[0,1,2,3,4],att:'A work break, Sunday to Thursday',rep:'Phone scrolling at work breaks'},
+{id:'wstudy',n:'Weekend study, about 3 hours',s:'Wknd study',days:[5,6],att:'Before work on Friday and Saturday',rep:'Free morning time'}];
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DF=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const pad=n=>String(n).padStart(2,'0'),K=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const P=k=>{const a=k.split('-');return new Date(+a[0],a[1]-1,+a[2],12)};
+const A=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const D=(a,b)=>Math.round((b-a)/864e5);
+const now=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+const ap=(h,d)=>!h.days||h.days.includes(d.getDay());
+let S={start:K(now()),checks:{},theme:'dark'},last='',sc=null;
+try{const r=localStorage.getItem('khotwa:v1');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem('khotwa:v1',JSON.stringify(S))}catch(e){}};save();
+const $=s=>document.querySelector(s);
+function streak(h,ch,t,s){let d=new Date(t),n=0;const c=ch[h.id]||{};if(!c[K(d)])d=A(d,-1);while(d>=s){if(ap(h,d)){if(c[K(d)])n++;else break}d=A(d,-1)}return n}
+function stats(ch,s,t){
+ const any=H.some(h=>(ch[h.id]||{})[K(t)]),n=D(s,any?t:A(t,-1))+1;
+ const per={},dow=Array.from({length:7},()=>({d:0,a:0,h:{}})),af={m:0,b:0};
+ H.forEach(h=>{const c=ch[h.id]||{};let d0=0,a0=0,pend=false;
+  for(let i=0;i<n;i++){const d=A(s,i);if(!ap(h,d))continue;const w=dow[d.getDay()],ok=!!c[K(d)],x=w.h[h.s]=w.h[h.s]||{a:0,d:0};
+   a0++;w.a++;x.a++;if(ok){d0++;w.d++;x.d++}
+   if(pend){af.m++;if(ok)af.b++;pend=false}if(!ok)pend=true}
+  per[h.id]={d:d0,a:a0}});
+ return{per,dow,af,n}}
+function demo(){const t=now(),s=A(t,-27),ch={};H.forEach((h,hi)=>{ch[h.id]={};for(let i=0;i<=27;i++){const d=A(s,i);if(!ap(h,d))continue;let ok=((i*37+hi*17)%100)/100<[.95,.85,.6,.7,.8,.5][hi];if(h.id==='quran'&&d.getDay()===4)ok=false;if(ok)ch[h.id][K(d)]=1}});return{ch,s,t}}
+const msgFor=(p,all)=>all?'Every step done today. Barakallahu feek.':p<.05?'Day one. Every long road starts with a single step.':p<.2?'You are building the rhythm. Keep the steps small and steady.':p<.4?'Your habits are taking root. Steady steps beat big leaps.':p<.6?'Past the middle of the road. Consistency is doing its quiet work.':p<.85?'Look how far you have come. Stay close and keep going.':p<1?'Nearly there. Finish this chapter with intention.':'Three months of steps. Time to choose your next journey.';
+function page1(){
+ const t=now(),s=P(S.start),e=new Date(s);e.setMonth(e.getMonth()+3);const N=D(s,e),td=Math.max(0,D(s,t)),dn=Math.min(td+1,N),p=Math.min(1,dn/N);
+ const tl=H.filter(h=>ap(h,t)),dn2=tl.filter(h=>(S.checks[h.id]||{})[K(t)]).length;
+ let o=`<div class="card"><div class="r2"><b>Day ${dn} of ${N}</b><span>${dn2} of ${tl.length} today</span></div><div class="bar" style="margin-top:8px"><i style="width:${Math.round(p*100)}%"></i></div><p class="msg">${msgFor(p,tl.length&&dn2===tl.length)}</p></div>`;
+ o+=`<div class="card"><h2>Today</h2><p class="sub">${DF[t.getDay()]}. Tap to tick.</p>`;
+ tl.forEach(h=>{const on=(S.checks[h.id]||{})[K(t)],st=streak(h,S.checks,t,s);
+  o+=`<button class="hb${on?' on':''}" data-h="${h.id}" data-d="${K(t)}"><span class="ck">✓</span><span><b>${h.n}</b><small>Attached to: ${h.att}</small>${h.rep?`<small>Replaces: ${h.rep}</small>`:''}</span><span class="st">${st?'🔥 '+st:'–'}</span></button>`});
+ o+=`</div><div class="card"><h2>Next 3 months</h2><p class="sub">Tap a day to mark it. Scroll sideways. Dashed days are not part of that habit.</p><div class="gw" id="gw"><div class="gi"><div class="r"><div class="lab"></div>`;
+ for(let i=0;i<N;i++){const d=A(s,i);o+=`<div class="c h${i===td?' t':''}" title="${K(d)}"><span><small>${DN[d.getDay()][0]}</small>${d.getDate()}</span></div>`}
+ o+='</div>';
+ H.forEach(h=>{o+=`<div class="r"><div class="lab"><b>${h.s}</b><em>🔥 ${streak(h,S.checks,t,s)} streak</em></div>`;
+  for(let i=0;i<N;i++){const d=A(s,i),k=K(d),on=(S.checks[h.id]||{})[k];
+   const cl=!ap(h,d)?'na':i>td?'f':on?'on':'';o+=`<button class="c ${cl}${i===td?' t':''}" ${cl==='na'||cl==='f'?'disabled':`data-h="${h.id}" data-d="${k}"`} aria-label="${h.s} ${k}">${on?'✓':''}</button>`}
+  o+='</div>'});
+ o+='</div></div></div>';
+ const g=$('#gw'),keep=g?g.scrollLeft:null;$('#p1').innerHTML=o;const g2=$('#gw');g2.scrollLeft=keep!==null?keep:Math.max(0,(td-2)*33);
+ if(last){document.querySelectorAll(`[data-h="${last.h}"][data-d="${last.d}"]`).forEach(x=>x.classList.add('pop'));last=''}}
+function pat(ch,s,t,isDemo){
+ const st=stats(ch,s,t),pc=(d,a)=>a?Math.round(d/a*100):0;
+ const hr=H.map(h=>({h,r:pc(st.per[h.id].d,st.per[h.id].a)})).sort((a,b)=>b.r-a.r);
+ const prot=hr.slice(0,2),drop=hr.slice(-2).reverse().filter(x=>x.r<90&&!prot.includes(x));
+ const row=(x,c)=>`<div class="hr ${c}"><span>${x.h.s}</span><div class="bar"><i style="width:${x.r}%"></i></div><b>${x.r}%</b></div>`;
+ const dv=st.dow.map(w=>pc(w.d,w.a)),mn=Math.min(...dv.filter((v,i)=>st.dow[i].a)),slips=st.dow.map(w=>Object.entries(w.h).filter(e=>e[1].a&&e[1].d/e[1].a<.6).sort((a,b)=>(a[1].d/a[1].a)-(b[1].d/b[1].a)).slice(0,2).map(e=>e[0]));
+ let o=`<div class="card"><h2>Habits you protect</h2><p class="sub">Your most consistent ones.</p>${prot.map(x=>row(x,'')).join('')}</div>`;
+ o+=`<div class="card"><h2>Habits you drop</h2><p class="sub">The ones you miss most.</p>${drop.length?drop.map(x=>row(x,'rd')).join(''):'<p class="msg">Nothing is really slipping. Well done.</p>'}</div>`;
+ o+=`<div class="card"><h2>When you drop them</h2><p class="sub">How much you get done on each day. Red is your weakest.</p><div class="dw">`;
+ dv.forEach((v,i)=>{const w=st.dow[i],red=w.a&&((v===mn&&v<80)||v<50);o+=`<div class="col"><div class="bt"><i class="${red?'rd':''}" style="height:${w.a?Math.max(v,3):0}%"></i></div><b>${w.a?v+'%':'–'}</b><u>${DN[i]}</u><small>${red?slips[i].join(', '):''}</small></div>`});
+ o+='</div></div>';
+ const bk=st.af.m?pc(st.af.b,st.af.m):100;
+ o+=`<div class="card"><h2>After you miss a day</h2><div class="two"><i style="width:${bk}%;background:var(--acc)"></i><i style="width:${100-bk}%;background:var(--red)"></i></div><p class="msg">${st.af.m<3?'You have hardly missed, so there is not much to learn here yet. That is a good sign.':bk>=70?`You come back the next day ${bk}% of the time. That is real resilience.`:bk>=45?`You come back the next day ${bk}% of the time. The other ${100-bk}% of misses turn into a longer break.`:`After a miss you only return the next day ${bk}% of the time. Misses tend to turn into longer breaks.`}</p></div>`;
+ const sg=[];let wi=dv.findIndex((v,i)=>st.dow[i].a&&v===mn&&v<85);
+ if(wi>=0&&slips[wi][0])sg.push(`You miss ${slips[wi][0]} on ${DF[wi]}s. Try attaching it to something else that day.`);
+ H.forEach(h=>{const n=streak(h,ch,t,s);if(n>=21)sg.push(`You have done ${h.s} ${n} days in a row. Ready to level it up?`)});
+ if(st.af.m>=3&&bk<60)sg.push('Try the “never miss twice” rule: after a missed day, do just a tiny version the next day to keep the chain alive.');
+ if(sg.length<2)sg.push(`${prot[0].h.s} is your strongest habit. Attach a weaker habit right after it.`);
+ if(sg.length<2&&drop[0])sg.push(`Make ${drop[0].h.s} smaller for a week, so it feels almost too easy. Then build it back up.`);
+ o+=`<div class="card"><h2>Friendly suggestions</h2>${sg.slice(0,3).map(x=>`<div class="sg">${x}</div>`).join('')}</div>`;
+ return o}
+function page2(){
+ const t=now(),s=P(S.start),st=stats(S.checks,s,t),tot=H.reduce((a,h)=>a+Object.keys(S.checks[h.id]||{}).length,0);
+ if(st.n>=5&&tot>=10){$('#p2').innerHTML=pat(S.checks,s,t,false);return}
+ const d=demo();
+ $('#p2').innerHTML=`<div class="note">Your patterns will appear after about 5 days of check-ins. You have ${tot} so far, so keep stepping. Here is an example of what you will see, using sample data.</div><div class="dim">${pat(d.ch,d.s,d.t,true)}</div>`}
+function render(){page1();page2()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b||b.disabled)return;
+ const h=b.dataset.h,k=b.dataset.d,c=S.checks[h]=S.checks[h]||{};if(c[k])delete c[k];else c[k]=1;
+ last={h,d:k};save();try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}render()});
+function tab(n){$('#p1').hidden=n!==1;$('#p2').hidden=n!==2;$('#t1').classList.toggle('on',n===1);$('#t2').classList.toggle('on',n===2);scrollTo(0,0)}
+$('#t1').onclick=()=>tab(1);$('#t2').onclick=()=>tab(2);
+function theme(){document.documentElement.dataset.theme=S.theme;$('#tg').textContent=S.theme==='dark'?'☾':'☀'}
+$('#tg').onclick=()=>{S.theme=S.theme==='dark'?'light':'dark';save();theme()};
+theme();render();
+</script></body></html>
